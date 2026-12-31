@@ -1,0 +1,60 @@
+'use strict';
+// Ready-made pages for the settings window. A tile is its kind, or [kind, size, options, look, which of its ready-made ones].
+{
+  const page = (name, icon, ...tiles) => {
+    const known = tiles.map((tile) => [tile].flat()).filter(([kind]) => lap.kinds[kind]);
+    if (known.length) lap.PAGES.push({ name, icon, tiles: known.map(([kind, size, options = {}, look, deck]) => { const { options: more, secret } = lap.kinds[kind].more?.find((m) => m.name === deck) ?? {}; return { kind, options: { ...more, ...options }, ...(deck && { name: deck, secret }), ...(size && { size }), ...(look && { look }) }; }) });
+  };
+  const bare = { bare: true };
+  page('Home', 'home', ['clock', 3], ['music', 4], ['weather', 2.4], ['keys', 2, {}, null, 'Mac switches'], ['meters', 1.8]);
+  page('Computer controls', 'keyboard', ['keys', 3, { head: true }, null, 'Mac switches'], ['keys', 2.6, { head: true }, null, 'Window keys'], ['dock', 2], ['keys', 2, { head: true }, null, 'Power keys'], ['slider', 1]);
+  page('Sound desk', 'sliders', ['mixer', 3.4], ['equalizer', 3.4], ['outputs', 2], ['mic', 1.4], ['spectrum', 1.6]);
+  page('Trackpad', 'mouse', ['trackpad', 6], ['keys', 1.6, {}, null, 'Editing keys'], ['typing', 1.8], ['numpad', 2.4]);
+  page('Music visualizer', 'music', ['music', 4], ['spectrum', 2.6], ['lyrics', 3]);
+  page('Music remote', 'headphones', ['music', 4.4, { skip: true, modes: true }], ['radio', 2.4], ['outputs', 1.8], ['listen', 1.6], ['sleep', 1.4]);
+  page('Mac screen', 'laptop', ['screen', 14]);
+  page('Presenting', 'screen', ['keys', 4, {}, null, 'Presentation'], ['trackpad', 3.4], ['stopwatch', 1.6], ['clock', 1.6]);
+  page('Music', 'music', ['music', 5], ['lyrics', 4]);
+  page('Good morning', 'sun', ['clock', 2.4], ['weather', 2.6], ['forecast', 2.4, { span: 'hours' }], ['sun', 1.4], ['checklist', 2], ['quote', 1.6], ['water', 1.4]);
+  page('Focus', 'clock', ['focus', 3.4], ['checklist', 2.4], ['focus-days', 1.6], ['music', 2.6], ['breathe', 1.2]);
+  page('The Mac', 'chip', ['processor', 2.8], ['graphics', 2], ['meters', 2.2], ['network', 1.8], ['processes', 2.8], ['reading', 1.1, { what: 'watts' }], ['reading', 1.1, { what: 'fan' }]);
+  page('Over time', 'trend', ['chart', 3, { series: ['cpu', 'ram'], span: '600' }], ['chart', 3, { series: ['heat', 'watts', 'fan'], span: '600' }], ['chart', 3, { series: ['down', 'up'], span: '600' }], ['chart', 3, { series: ['read', 'write'], span: '600' }]);
+  page('Weather', 'part sun', ['weather', 3], ['forecast', 2.6], ['forecast', 2.6, { span: 'hours' }], ['radar', 3.4], ['air', 1.4], ['sun', 1.4], ['moon', 1.4]);
+  page('Sky tonight', 'moon', ['moon', 3], ['sun', 2.2], ['forecast', 2.2, { span: 'hours' }], ['clock', 1.6]);
+  page('World', 'globe', ['zones', 4], ['clock', 2, { face: 'hands' }], ['month', 2]);
+  page('My day', 'calendar', ['month', 2.4], ['agenda', 3], ['checklist', 2.2], ['note', 1.8], ['countdown', 1.5], ['weather', 1.8]);
+  page('Bedside', 'moon', ['clock', 6, {}, bare], ['alarm', 1.2], ['weather', 1.6], ['moon', 1.4]);
+  page('Just the time', 'clock', ['clock', 1, { face: 'words' }, bare]);
+  page('Photo wall', 'image', ['photos', 6], ['clock', 1.6], ['weather', 1.6]);
+  page('Take a break', 'heart', ['breathe', 2.4], ['water', 2], ['pet', 2], ['quote', 1.8], ['checklist', 2, { items: 'Stand up\nLook out of the window\nDrink something', daily: true, streak: true }]);
+  page('Prayer', 'star', ['prayer', 4], ['clock', 2], ['sun', 1.6], ['month', 1.8]);
+  page('Apps', 'grid', ['programs', 4.4], ['dock', 2], ['usage', 2.4], ['clipboard', 2]);
+  page('Batteries', 'battery', ['batteries', 2.6], ['care', 2], ['reading', 1.4, { what: 'watts', style: 'chart' }]);
+  page('This device', 'phone', ['apps', 4.4], ['device', 1.6], ['alarm', 1.6], ['clock', 2]);
+  page('Meetings', 'call', ['call', 4.4], ['mixer', 2.8], ['slider', 1.1, { what: 'mic' }], ['slider', 1.1, { what: 'bright' }], ['meeting-time', 1.8], ['note', 2, { write: true }]); lap.PAGES.at(-1).calls = 'talk'; // opens by itself
+  page('Containers', 'layers', ['docker', 3.2], ['command', 2.6], ['processes', 2.4], ['chart', 2]);
+  page('Games', 'game', ['games', 4], ['reading', 1.2, { what: 'gpu' }], ['reading', 1.2, { what: 'heat' }], ['reading', 1.2, { what: 'ping', style: 'chart' }], ['clock', 1.2], ['reading', 1.2, { what: 'fan' }]);
+  page('At a glance', 'layers', ['clock', 2.4], ['reading', 1.2, { what: 'cpu' }], ['reading', 1.2, { what: 'ram' }], ['reading', 1.2, { what: 'disk' }], ['reading', 1.2, { what: 'battery' }], ['music', 3], ['keys', 2.4, {}, null, 'Mac switches']);
+  page('Calm', 'heart', ['breathe', 4], ['clock', 2.2, { face: 'hands' }], ['quote', 1.6], ['spectrum', 1.8, { style: 'wave' }]);
+  page('Planner', 'calendar', ['agenda', 3], ['month', 2.6], ['checklist', 2.6], ['countdown', 1.6], ['passing', 1.6]);
+  page('AI', 'spark', ['sessions', 4], ['tokens', 2.4], ['tokens', 2, { span: 'week', style: 'models' }], ['tokens', 2.2, { span: 'month' }]);
+  page('My home', 'home', ['house', 4], ['assist', 1.8], ['weather', 2], ['clock', 1.6]);
+  page('Weekend', 'sun', ['forecast', 3], ['music', 3], ['radar', 2.6], ['moon', 1.4], ['quote', 1.4]);
+  page('Deep work', 'bulb', ['focus', 3], ['agenda', 2], ['keys', 1.4, {}, null, 'Focus macro'], ['radio', 1.6], ['checklist', 2]);
+  page('Radio', 'live', ['radio', 4], ['spectrum', 2], ['sleep', 1.6], ['outputs', 1.8]);
+  page('Falling asleep', 'moon', ['clock', 5, {}, bare], ['sleep', 1.8], ['alarm', 1.2], ['breathe', 1.6], ['slider', 1]);
+  page('Notes and typing', 'pen', ['typing', 3.4], ['note', 2.4, { write: true }], ['keys', 2, {}, null, 'Text snippets'], ['clipboard', 2]);
+  page('Soundboard', 'bell', ['keys', 5, {}, null, 'Soundboard'], ['mixer', 2.4], ['mic', 1.4]);
+  page('Watching', 'screen', ['watching', 6], ['mixer', 2], ['keys', 1.6, {}, null, 'Mac switches'], ['clock', 1.4]);
+  page('Binge watching', 'screen', ['watching', 9, { again: true }], ['clock', 1.5], ['sleep', 2]);
+  page('Answer the AI', 'chat', ['asks', 4.4], ['sessions', 2.6], ['limits', 2.4]);
+  page('GitHub', 'branch', ['github', 3], ['github', 2.4, { show: 'failed' }], ['github', 2.4, { show: 'issues' }], ['github', 2, { show: 'year' }]);
+  page('Coding', 'code', ['servers', 2.4], ['tasks', 2.4], ['services', 2], ['github', 2.4], ['command', 2]);
+  page('News', 'news', ['hackernews', 3], ['feeds', 3], ['weather', 1.8], ['clock', 1.6]);
+  page('Money', 'coin', ['markets', 4, { style: 'chart' }], ['rates', 2], ['clock', 1.6]);
+  page('Streaming', 'live', ['obs', 5], ['mic', 1.4], ['onair', 1.6], ['clock', 1.4]);
+  page('Home lab', 'server', ['nas', 3], ['sites', 2.4], ['docker', 2.4], ['network', 2]);
+  page('3D printing', 'layers', ['printer', 4], ['cameras', 3], ['clock', 1.6]);
+  page('Spotify', 'music', ['music', 4], ['spotify', 3], ['spotify', 2.4, {}, null, 'Spotify queue'], ['spotify', 1.8, {}, null, 'Spotify devices']);
+  page('Messages', 'mail', ['mail', 3], ['slack', 2.4], ['discord', 2.4], ['agenda', 2.4]);
+}

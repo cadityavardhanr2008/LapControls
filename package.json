@@ -1,0 +1,11 @@
+{
+  "name": "lapcontrols",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "https://lapcontrols.pages.dev",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/build.mjs --serve"
+  }
+}

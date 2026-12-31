@@ -1,0 +1,41 @@
+{{head|Control Netflix and YouTube on your Mac from your phone: LapControls|Pause, jump 10 seconds, pick the next episode and switch subtitles on Netflix, YouTube, JioHotstar and 80 more sites on your Mac, from your phone or tablet.}}
+<main id="main" class="page"><div class="in">
+  {{guides}}
+  <h1>Control films from your phone</h1>
+  <p>Play something on your computer, lean back and use your phone or tablet: pause, jump 10 seconds, choose the next episode or switch subtitles on. It works with Netflix, YouTube, JioHotstar, Prime Video, Disney+ and some 80 more sites.</p>
+  <img src="shots/binge.png" width="1280" height="800" alt="The page Binge watching on a tablet, with made-up series: what is on, the time left and the episodes">
+
+  <h2>Set it up once</h2>
+  <ol>
+    <li>In LapControls, press Add a page and choose <b>Binge watching</b>.</li>
+    <li>Click the big tile and switch on these three: “Find episodes and details online”, “Find what is on in my browser” and “Move the video inside its page”. Press Save.</li>
+    <li>Allow it in your browser, as described below.</li>
+    <li>Play something. On a Mac, macOS asks whether LapControls may control the browser. Press Allow.</li>
+  </ol>
+
+  <h2>Safari on a Mac</h2>
+  <ol>
+    <li>Open Safari’s Settings, then Advanced, and switch on “Show features for web developers”.</li>
+    <li>In the menu bar choose Develop, then Developer Settings.</li>
+    <li>Switch on “Allow JavaScript from Apple Events”.</li>
+  </ol>
+
+  <h2>Chrome, Edge, Brave or Vivaldi on a Mac</h2>
+  <p>In the menu bar choose View, then Developer, and switch on “Allow JavaScript from Apple Events”.</p>
+  <p class="tip">While that switch is on, any program you let control the browser can act inside your pages, not only LapControls. LapControls uses it only in the tab with the video, and saves nothing.</p>
+
+  <h2>Linux and Windows</h2>
+  <p>These need a small add-on for the browser. LapControls makes it for you.</p>
+  <ol>
+    <li>In LapControls, open Permissions and press <b>Make the add-on</b>. A folder opens.</li>
+    <li>In Chrome, Edge, Brave or Vivaldi, write <code>chrome://extensions</code> into the address line.</li>
+    <li>Switch on “Developer mode”, choose “Load unpacked” and pick the folder “Browser add-on”.</li>
+  </ol>
+  <p>In Firefox, open <code>about:debugging</code>, then “This Firefox”, “Load Temporary Add-on”, and pick manifest.json in the folder. Firefox forgets it when it closes.</p>
+
+  <h2>If something doesn’t work</h2>
+  <details><summary>It shows the site’s name, but not the episode</summary><p>Switch on “Find what is on in my browser” in the tile and press Save. If you said no when macOS asked, open System Settings, Privacy &amp; Security, Automation, and switch the browser on under LapControls.</p></details>
+  <details><summary>The time doesn’t move on Netflix</summary><p>Netflix can only be moved from inside its page. Check the switch in your browser, and “Move the video inside its page” in the tile.</p></details>
+  <details><summary>A YouTube playlist isn’t listed</summary><p>YouTube shows private playlists only to you. A public or unlisted one can be listed.</p></details>
+</div></main>
+{{foot}}</body></html>

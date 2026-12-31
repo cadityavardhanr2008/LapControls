@@ -1,0 +1,217 @@
+Playfair Display: Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+Fraunces: Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Lora: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+Cormorant: Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+DM Serif Display: Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. Copyright 2019 Google LLC.
+Abril Fatface: Copyright (c) 2011, TypeTogether (www.type-together.com), with Reserved Font Names "Abril" and "Abril Fatface"
+Montserrat: Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+Poppins: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Outfit: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+Quicksand: Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily), with Reserved Font Name “Quicksand”.
+Nunito: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+Space Grotesk: Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+Syne: Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
+Unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+Oswald: Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Bebas Neue: Copyright © 2010 by Dharma Type.
+Anton: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Righteous: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Righteous"
+Orbitron: Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron"
+Audiowide: Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Audiowide"
+Bungee: Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+Press Start 2P: Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P".
+VT323: Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Space Mono: Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+Dancing Script: Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
+Pacifico: Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)
+Caveat: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Great Vibes: Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+Shadows Into Light: Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Comfortaa: Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name "Comfortaa".
+Anek Latin: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Anek Telugu: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Anek Devanagari: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Anek Tamil: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Anek Kannada: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Anek Malayalam: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Baloo 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Baloo Tammudu 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Baloo Thambi 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Baloo Tamma 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Baloo Chettan 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Tiro Telugu: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+Tiro Devanagari Hindi: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+Tiro Tamil: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+Tiro Kannada: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+Noto Serif Malayalam: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
+Akaya Telivigala: Copyright 2015 The Akaya Telivigala Project Authors (https://github.com/vaishnavimurthy/Akaya-Telivigala)
+Akaya Kanadaka: Copyright 2015 The Akaya Kanadaka Project Authors (https://github.com/vaishnavimurthy/Akaya-Kanadaka)
+Ramabhadra: Copyright (c) 2012 Andhra Pradesh Society for Knowledge Networks (fonts.siliconandhra.org). Digitized data copyright (c) 2010-2012 Google Corporation.
+Dhurjati: Copyright (c) 2012 Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org)
+Timmana: Copyright (c) 2012 Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org). Copyright (c) 2011, Sergiy Tkachenko (www.4thfebruary.com.ua info@4thfebruary.com.ua), with Reserved Font Names 'Sansus', 'Webissimo'.
+Suranna: Copyright (c) 2012 Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org). Copyright (c) 2011, Cyreal (www.cyreal.org) with Reserved Font Name 'Prata'
+Ramaraja: Copyright (c) 2012 Silicon Andhra (fonts.siliconandhra.org). Copyright (c) 2010, Sebastian Kosch (sebastian@aldusleaf.org), with Reserved Font Name 'Crimson'
+Kalam: Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+Rozha One: Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+Yatra One: Copyright 2014 The Yatra Project Authors.
+Modak: Copyright (c) 2015 Ek Type (www.ektype.in)
+Arima: Copyright 2020 The Arima Project Authors (https://github.com/NDISCOVER/Arima-Font)
+Kavivanar: Copyright (c) 2015, Tharique Azeez (http://thariqueazeez.com|zeezat@gmail.com)
+Chilanka: Copyright 2023 The Chilanka Project Authors (https://gitlab.com/smc/fonts/chilanka/)
+Manjari: Copyright 2018 The Manjari Project Authors (https://github.com/smc/manjari
+Pirata One: Copyright (c) 2012, Rodrigo Fuenzalida, Nicolas Massi (www.taip.com.ar / abc.taip.com.ar), with Reserved Font Name 'Pirata'
+Grenze Gotisch: Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
+Rubik Glitch: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Rubik Distressed: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Blaka: Copyright 2019 The Blaka Project Authors (https://github.com/Gue3bara/Blaka)
+New Rocker: Copyright (c) 2011, Pablo Impallari (www.impallari.com|impallari@gmail.com), Copyright (c) 2011, Brenda Gallo (gbrenda1987@gmail.com), Copyright (c) 2011, Rodrigo Fuenzalida (www.rfuenzalida.com|hello@rfuenzalida.com), with Reserved Font Name 'New Rocker'
+Metal Mania: Copyright (c) 2012 by Open Window (dathanboardman@gmail.com) with Reseved Font Name "Metal Mania"
+Black Ops One: Copyright 2022 The Black-Ops Project Authors (https://github.com/googlefonts/googlefonts-project-template)
+Faster One: Copyright 2012 The Faster Project Authors (https://github.com/etunni/faster), with Reserved Font Name 'Faster'
+Rubik Dirt: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Road Rage: Copyright 2010 The Road Rage Project Authors (https://github.com/googlefonts/road-rage)
+Frijole: Copyright (c) 2011, Sideshow (a DBA of Font Diner, Inc) (www.fontdiner.com), with Reserved Font Name "Frijole".
+Rubik Spray Paint: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Rubik Wet Paint: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Sedgwick Ave Display: Copyright 2017 The Sedgwick Ave Project Authors (https://github.com/googlefonts/sedgwickave)
+Protest Revolution: Copyright 2013 The Protest Project Authors (https://github.com/octaviopardo/Protest)
+Barrio: Copyright 2016 The Barrio Project Authors (omnibus.type@gmail.com)
+Rubik Burned: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Finger Paint: Copyright (c) 2011 by Ralph du Carrois, with Reserved Font Name 'Finger Paint'
+Creepster: Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names "Creepster"
+Nosifer: Copyright (c) 2011, Typomondo, with Reserved Font Name "Nosifer".
+Eater: Copyright (c) 2011, Typomondo, with Reserved Font Name  "Eater".
+Butcherman: Copyright (c) 2011, Typomondo, with Reserved Font Name "Butcherman".
+Bangers: Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+Titan One: Copyright (c) 2011, Rodrigo Fuenzalida (www.rfuenzalida.com|hello@rfuenzalida.com), with Reserved Font Name Titan.
+Rubik Bubbles: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Londrina Solid: Copyright 2011 The Londrina Solid Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Solid”
+Chango: Copyright (c) 2011 Fontstage (info@fontstage.com), with Reserved Font Names, 'Chango'
+Gochi Hand: Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com), with Reserved Font Names "Gochi" and "Gochi Hand"
+Monoton: Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), with Reserved Font Names "Monoton"
+Shrikhand: Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
+Bungee Shade: Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+Fascinate: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Fascinate" and "Fascinate Inline"
+Limelight: Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com), with Reserved Font Name "Limelight".
+Rye: Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com), with Reserved Font Name "Rye".
+Sancreek: Copyright 2011 The Sancreek Project Authors (https://github.com/googlefonts/sancreek)
+Rubik 80s Fade: Copyright 2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)
+Silkscreen: Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+Pixelify Sans: Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+Wallpoet: Copyright (c) 6 April 2011, Lars Berggren (lars@punktlars.se), with Reserved Font Name Wallpoet.
+Tourney: Copyright 2020 The Tourney Project Authors (https://github.com/Etcetera-Type-Co/Tourney)
+Kablammo: Copyright 2023 The Kablammo Project Authors (https://github.com/Vectro-Type-Foundry/kablammo)
+Climate Crisis: Copyright 2020 The Climate Crisis Project Authors (https://github.com/dancoull/ClimateCrisis)
+MedievalSharp: Copyright (c) 2011, wmk69 (wmk69@o2.pl), with Reserved Font Name MedievalSharp.
+UnifrakturMaguntia: Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia. Copyright (c) 2009, Peter Wiegel.
+Cinzel Decorative: Copyright (c) 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+Uncial Antiqua: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Uncial Antiqua"
+Tilt Neon: Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
+Neonderthaw: Copyright 2014-2021 The Neonderthaw Project Authors (https://github.com/googlefonts/neonderthaw)
+Reenie Beanie: Copyright (c) 2010, James Grieshaber (james@typeco.com)
+Zeyada: Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Covered By Your Grace: Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Cutive Mono: Copyright 2012 The Cutive Project Authors (https://github.com/googlefonts/cutivemono)
+Ravi Prakash: Copyright (c) 2011 Silicon Andhra (fonts.siliconandhra.org). Copyright (c) 2012, Eduardo Tunni (http://www.tipo.net.ar), with Reserved Font Name 'Joti'
+Lakki Reddy: Copyright (c) 2011 Silicon Andhra (fonts.siliconandhra.org). Copyright (c) 2010 by Font Diner, Inc DBA Sideshow.
+Gidugu: Copyright 2025 The Gidugu Project Authors (https://github.com/googlefonts/gidugu)
+Peddana: Copyright (c) 2012 Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org). Copyright (c) 1997-2014, SIL International (http://scripts.sil.org/) with Reserved Font Names "Charis" and "SIL".
+Jaini: Copyright 2016 The Jaini Project Authors (https://github.com/EkType/Jaini)
+Amita: Copyright (c) 2014, Eduardo Rodriguez Tunni. Copyright (c) 2000, Modular Infotech, Pune, INDIA. All rights reserved. Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com). All rights reserved.
+Coiny: Copyright 2015 Marcelo Magalhaes (marcelommp@gmail.com @marcelommp)
+Hubballi: Copyright 2016 The Hubballi Project Authors (https://github.com/erinmclaughlin/Hubballi)
+Benne: Copyright 2015 The Benne Project Authors (https://github.com/googlefonts/Benne)
+Gayathri: Copyright 2019 The Gayathri Project Authors (https://gitlab.com/smc/fonts/gayathri)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

@@ -1,0 +1,40 @@
+{{head|Connect Spotify, Home Assistant, GitHub and OBS: LapControls guide|Add Spotify playlists, Home Assistant, GitHub, OBS Studio, webhooks, Claude Code and Codex to your LapControls dashboard. Your keys stay on your own computer.}}
+<main id="main" class="page"><div class="in">
+  {{guides}}
+  <h1>Connect your services</h1>
+  <p>All of this is optional. Music, sound, weather and your computer’s readings work without it. You’ll find these settings under Connections. Your keys and passwords stay on your computer and go only to the service they belong to.</p>
+
+  <h2>Lyrics</h2>
+  <p>Switch on “Find lyrics online” under Music. The title, artist, album and length of the song then go to lrclib.net, and nothing about you. If you have your own .lrc files, choose their folder there, and they come first.</p>
+
+  <h2>Spotify</h2>
+  <p>Playing, pausing and lyrics work with Spotify right away. Sign in only if you want your playlists, the queue and search. The account needs Spotify Premium.</p>
+  <ol>
+    <li>Under Connections, press “Open Spotify’s page” and sign in there.</li>
+    <li>Make an app on that page. Any name and description will do.</li>
+    <li>Copy the redirect URI that LapControls shows you, add it there exactly, tick “Web API” and save.</li>
+    <li>In that app’s settings, open User Management and add your name and the email of your Spotify account.</li>
+    <li>Copy the client ID, not the client secret, into LapControls and press <b>Sign in</b>.</li>
+  </ol>
+  <p>If Spotify shows an error, the redirect URI is usually the reason. It has to match to the last letter.</p>
+
+  <h2>Home Assistant</h2>
+  <ol>
+    <li>In Home Assistant, open your profile, then Security, and make a long-lived access token.</li>
+    <li>Under Connections, enter the address of your Home Assistant and the token, and press Save.</li>
+    <li>Add the ready-made page <b>My home</b>, and choose your lights, blinds and sensors in its tile.</li>
+  </ol>
+
+  <h2>GitHub</h2>
+  <p>On github.com, open Settings, Developer settings, Personal access tokens, and make a token that may only read. Enter it under Connections and add the page <b>GitHub</b>.</p>
+
+  <h2>OBS Studio</h2>
+  <p>In OBS, open Tools, WebSocket Server Settings, switch the server on and show its password. Enter it under Connections and add the page <b>Streaming</b>.</p>
+
+  <h2>Claude Code and Codex</h2>
+  <p>The page <b>AI</b> shows your sessions and tokens without any setup. To allow, refuse or answer from the device, switch on “Allow and refuse from the device” under Connections. In Codex, type <code>/hooks</code> once and trust it.</p>
+
+  <h2>Your own programs</h2>
+  <p>With webhooks, a script can show a number on a tile or a message on your device. Switch them on under Connections and open “How to use it” for examples to copy. MQTT works too, for sensors that talk through a broker.</p>
+</div></main>
+{{foot}}</body></html>

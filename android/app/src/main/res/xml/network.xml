@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- web page tiles and many radio stations only have plain http; the way to the Mac is encrypted in Route.kt -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src data: blob: http: https:; font-src 'self'; connect-src ws://127.0.0.1:*; frame-src http: https:">
+<meta name="robots" content="noindex">
+<title>LapControls panel</title>
+<meta name="description" content="The LapControls touch panel, running on demo data.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LapControls"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true"></div>
+
+<main id="tiles"></main>
+<nav id="dots" aria-label="Pages"></nav>
+<div id="overview" hidden></div>
+<p id="empty" hidden>No tiles are turned on. Choose some on your computer.</p>
+<section id="wait" hidden>
+  <h1>Connect to your computer</h1>
+  <p>Open LapControls on your computer, then plug this device into it with a USB cable.</p>
+  <button id="demo">Try the demo</button>
+</section>
+<p id="toast" role="status" aria-live="polite"></p>
+<div id="dim"></div>
+<div id="lock" hidden></div>
+<div id="night" hidden><div><time id="night-now"></time><p id="night-date"></p><p id="night-more"></p></div></div>
+<script src="words.js"></script>
+<script src="glass.js"></script>
+<script src="icons.js"></script>
+<script src="panel.js"></script>
+<script src="parts.js"></script>
+<script src="tiles/music.js"></script>
+<script src="tiles/time.js"></script>
+<script src="tiles/sky.js"></script>
+<script src="tiles/everyday.js"></script>
+<script src="tiles/computer.js"></script>
+<script src="tiles/control.js"></script>
+<script src="tiles/screen.js"></script>
+<script src="tiles/links.js"></script>
+<script src="tiles/agents.js"></script>
+<script src="tiles/watch.js"></script>
+<script src="tiles/code.js"></script>
+<script src="tiles/news.js"></script>
+<script src="tiles/people.js"></script>
+<script src="tiles/lab.js"></script>
+<script src="tiles/studio.js"></script>
+<script src="tiles/pages.js"></script>
+<script src="demo.js"></script>
+<script src="web.js"></script>
+<script src="link.js"></script>
+</body>
+</html>

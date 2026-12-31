@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'">
+<title>LapControls</title><link rel="stylesheet" href="../panel/fonts.css"><link rel="stylesheet" href="window.css"><script src="theme.js"></script></head><body>
+<nav id="nav" aria-label="Pages and settings">
+  <h2 id="sets-name">Sets</h2>
+  <div id="sets" class="chips" role="group" aria-labelledby="sets-name"></div>
+  <div id="shown"></div>
+  <h2 id="on">Pages</h2>
+  <div id="pages" role="tablist" aria-orientation="vertical" aria-labelledby="on"></div>
+  <button id="more"><i aria-hidden="true">+</i>Add a page</button>
+  <h2>Settings</h2>
+  <div id="sections"></div>
+  <select id="theme" aria-label="Appearance of this window"><option value="dark">Dark</option><option value="light">Light</option><option value="mac">Like the Mac</option></select>
+</nav>
+
+<header id="bar"><p role="status"></p><button id="update" hidden>Update it</button><button id="undo" title="Undo (⌘Z)" disabled>Undo</button><button id="redo" title="Redo (⇧⌘Z)" disabled>Redo</button><button id="discard" title="Back to what your devices show" disabled>Discard</button><button id="save" class="main" title="Send it to your devices (⌘S)" disabled>Save</button></header>
+
+<main id="editor">
+  <div id="clip"></div>
+  <div id="stage"><div id="device"><iframe id="preview" src="../panel/index.html" title="Live preview"></iframe><div id="cover"></div></div></div>
+  <footer>
+    <div class="choice" id="shapes"></div>
+    <div class="choice" id="ways"><button data-way="land">Sideways</button><button data-way="port">Upright</button></div>
+    <p id="hint">Drag a tile onto another to swap them. Click a tile, then drag its corner to resize it.</p>
+  </footer>
+</main>
+<aside id="side">
+  <div class="choice" id="tabs" role="tablist"><button data-tab="add">Add</button><button data-tab="tile">Tile</button><button data-tab="page">Page</button><button data-tab="look">Look</button></div>
+  <div id="form"></div>
+</aside>
+
+<main id="plain" hidden></main>
+<script src="../panel/words.js"></script><script src="form.js"></script><script src="items.js"></script><script src="window.js"></script><script src="editor.js"></script><script src="qr.js"></script><script src="share.js"></script></body></html>
