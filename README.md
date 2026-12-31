@@ -1,3 +1,5 @@
+<img src="site/favicon.svg" width="112" alt="The LapControls app icon">
+
 # LapControls
 
 Turn an old phone or tablet into a touch dashboard for your computer.
