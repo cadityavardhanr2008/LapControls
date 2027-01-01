@@ -19,7 +19,7 @@ Made by **C Aditya Vardhan Reddy**.
 
 All songs, names and numbers in the pictures are made up.
 
-**On this page:** [Why](#why-you-might-want-it) | [Download](#download) | [Set it up](#set-it-up) | [First ten minutes](#your-first-ten-minutes) | [Every tile](#every-tile-and-how-to-use-it) | [Keys and macros](#keys-and-macros) | [Films](#films-and-series) | [Services](#connect-your-services) | [Rules](#rules-things-that-happen-by-themselves) | [Your own data](#your-own-data) | [Get the most from it](#get-the-most-from-it) | [Storage, memory, battery](#storage-memory-and-battery) | [Cable or Wi-Fi](#cable-or-wi-fi) | [Privacy](#privacy) | [What is tested](#what-is-tested-and-what-is-not) | [Help](#if-something-doesnt-work) | [Build it](#build-it-yourself)
+**On this page:** [Why](#why-you-might-want-it) | [Download](#download) | [Set it up](#set-it-up) | [What changed](#what-changed) | [First ten minutes](#your-first-ten-minutes) | [Every tile](#every-tile-and-how-to-use-it) | [Keys and macros](#keys-and-macros) | [Films](#films-and-series) | [Services](#connect-your-services) | [Rules](#rules-things-that-happen-by-themselves) | [Your own data](#your-own-data) | [Get the most from it](#get-the-most-from-it) | [Storage, memory, battery](#storage-memory-and-battery) | [Cable or Wi-Fi](#cable-or-wi-fi) | [Privacy](#privacy) | [What is tested](#what-is-tested-and-what-is-not) | [Help](#if-something-doesnt-work) | [Build it](#build-it-yourself)
 
 ## Why you might want it
 
@@ -62,21 +62,30 @@ This is version 0.1.0, an early one. Your computer will warn you, because the ap
 
 **Mac**
 
-1. Open the zip and drag **LapControls** into Applications.
-2. Open it. The first time macOS says that LapControls was not opened, because Apple doesn't know the app yet. Press **Done**, not "Move to Bin".
-3. Open System Settings, then **Privacy & Security**. Scroll down to Security and press **Open Anyway** beside LapControls. Confirm with your password and press Open. macOS asks this only once.
-4. Press **Set everything up** in the window and answer the questions one after the other. You can skip any of them; only the tiles that need it will miss it.
+You need a Mac with an M1 chip or newer. To check, open the Apple menu and choose About This Mac. If it says Intel, this file won't run.
 
-It lives in the menu bar. ⌘Q quits it, ⌘W only closes the window.
+1. Download [LapControls_mac.zip](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/LapControls_mac.zip) and double-click it.
+2. Drag **LapControls** into your Applications folder and open it from there.
+3. macOS says "LapControls" Not Opened. That's expected: I haven't paid for Apple's developer program, so Apple hasn't checked the app. Press **Done**, not "Move to Bin".
+4. Open System Settings, then **Privacy & Security**. Scroll down to Security and press **Open Anyway** beside LapControls. Confirm with your password and press Open. macOS asks this only once.
+5. Press **Set everything up** in the window and answer the questions one after the other. You can skip any of them; only the tiles that need it will miss it.
+
+It lives in the menu bar. ⌘W only closes the window and your device stays connected. ⌘Q quits LapControls, and then the device has nothing to talk to.
 
 **Windows**
 
-1. Start the `_setup.exe`. It installs for you only and needs no administrator.
-2. If SmartScreen warns you, choose "More info", then "Run anyway".
+1. Download the setup file. Most computers need [LapControls_0.1.0_x64_setup.exe](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/LapControls_0.1.0_x64_setup.exe); the ones with an ARM chip need the [ARM file](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/LapControls_0.1.0_arm64_setup.exe).
+2. Open it. If SmartScreen warns you, choose "More info", then "Run anyway".
+3. Click through the installer. It installs for you only and needs no administrator. If it says that WebView2 is missing, let it open Microsoft's page and install that too. It's free and draws the settings window.
+4. Open LapControls from the Start menu.
+
+The `.zip` runs without installing: unpack it and start `LapControls.exe` in the folder.
+
+Nobody has tried this on a real Windows computer yet. If you do, please tell me how it went in an [issue](https://github.com/cadityavardhanr2008/LapControls/issues).
 
 **Linux**
 
-There is no download at the moment: the first packages held an older Android app that Google Play Protect blocks. New ones will come. Until then you can [build it yourself](docs/building.md). On Wayland the system asks once whether it may control the computer and show its screen.
+I took the Linux files down, because the Android app inside them was the old one that Google Play Protect blocks. New ones will come. Until then you can [build it yourself](docs/building.md). On Wayland the system asks once whether it may control the computer and show its screen.
 
 On every system LapControls then opens by itself when you log in, without its window. To stop that, switch off **Open when I log in** under Devices. macOS tells you once that it was added to your login items.
 
@@ -104,6 +113,27 @@ After that it connects by itself whenever you plug it in, and it gets newer vers
 Whoever scans the code can use your pages, so show it only to your own devices, in a Wi-Fi you trust.
 
 <img src="site/shots/devices.png" width="700" alt="The page Devices with a code to scan">
+
+### 3. Update from an older version
+
+LapControls doesn't update itself on the computer yet, so you do it by hand:
+
+- **Mac:** quit LapControls from its menu bar icon, download the new zip, drag the app into Applications and choose Replace.
+- **Windows:** run the new setup file. It closes the old version and puts the new one in its place.
+
+Your pages and settings stay, because they aren't kept inside the app. The Android app follows by itself the next time the device connects. If Play Protect blocked the first one on your device, press **Install** beside the device under Devices.
+
+## What changed
+
+**1 January 2027, in the evening.** The number is still 0.1.0. If you got your file earlier than that, download it again.
+
+- **Google Play Protect blocked the Android app.** It could count your unread notifications, and Google stops many apps from outside the Play Store that ask for that. I took it out. Play Protect may still ask whether you want to install an app it doesn't know. The tile "Apps of this device" still opens your apps, but it no longer shows how many new things are waiting.
+- **The Mac app kept too much memory.** macOS held on to the settings window after you closed it, several hundred MB, until you quit. Now that memory comes back a minute after you close the window.
+- **It opens by itself when you log in.** The window stays away. You can switch this off under Devices.
+- **App icons went missing** if the computer was locked or busy at the wrong moment. Now the panel asks for them again.
+- **Lyrics and the song's time** jumped to the wrong place if the player ignored a jump. Now they go back to where the song really is.
+- **The help for a device that doesn't show up** named two models. Now it has steps that fit any Android phone or tablet.
+- **The Mac zip** put extra files into the app in some unpacking programs, which could break it. It's packed in a cleaner way now.
 
 ## Your first ten minutes
 
@@ -488,7 +518,8 @@ Measured on 1 January 2027 with version 0.1.0, on a MacBook Pro with M4 Pro and 
 
 | Where | In use |
 | --- | --- |
-| Mac app, window closed | 64 MB |
+| Mac app, window open (macOS draws the live preview) | about 690 MB |
+| Mac app, a minute after you close the window | about 80 MB |
 | Its helpers for music and for the cable | 12 MB |
 | Tablet, app and page together (144 Hz, high resolution) | about 455 MB |
 
@@ -506,7 +537,7 @@ Measured on 1 January 2027 with version 0.1.0, on a MacBook Pro with M4 Pro and 
 - On the cable, the phone went from 74 % to 87 % in 29 minutes with LapControls running, so a laptop's USB port charges it faster than LapControls uses it.
 - I haven't yet measured how long a tablet lasts without a cable. If you do, please tell me in an issue.
 
-To use less: a dim screen, a page without moving bars or a turning record, and the glass turned down.
+To use less on the computer, close the settings window when you're done with it. On the device: a dim screen, a page without moving bars or a turning record, and the glass turned down.
 
 ## Cable or Wi-Fi
 
@@ -564,6 +595,8 @@ Found a problem? Open an [issue](https://github.com/cadityavardhanr2008/LapContr
 
 | Problem | What to do |
 | --- | --- |
+| Mac says "LapControls" Not Opened | Press Done. Then System Settings, Privacy & Security, **Open Anyway**. |
+| Play Protect blocks the app | You have the first version. Get LapControls again from [Releases](https://github.com/cadityavardhanr2008/LapControls/releases/latest) and press Install under Devices. |
 | The device doesn't show up on the cable | Unlock it and look for the question about USB debugging. Try another cable, because some only charge. |
 | The code opens nothing | Both need the same Wi-Fi. Press "It doesn't open" for a second code. Guest networks often keep devices apart; use a cable there. |
 | It's looking for my computer | Check that LapControls is open and "Connect over Wi-Fi" is on. |
