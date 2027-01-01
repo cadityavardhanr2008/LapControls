@@ -394,7 +394,7 @@
     if (location.protocol !== 'file:') return; orders.push(`lap:${what}?${encodeURIComponent(JSON.stringify(value))}`);
     sending ??= setInterval(() => { const next = orders.shift(); if (next) location.href = next; else { clearInterval(sending); sending = null; } }, 30); // one at a time, or the browser only takes the last
   };
-  /** What the Android app says about its device: battery, charging, heat, alarm, apps, news. The computer hears of the battery, the size of the screen and which build of the app this is. */
+  /** What the Android app says about its device: battery, charging, heat, alarm, apps. The computer hears of the battery, the size of the screen and which build of the app this is. */
   window.lapDevice = (facts) => { state.device = { ...state.device, ...facts }; if ('own' in facts && !pages.some((p) => p.page.index === config.pages.length)) { rebuild(); layout(); } tell('device', state.device); if ('battery' in facts) introduce(); };
   const introduce = () => { const { battery, charging, heat, app } = state.device ?? {}; if (battery != null || web) source?.send({ type: 'device', value: { battery, charging, heat, app, screen: shape() } }).catch(() => {}); };
   /** The device's volume keys arrive here. True means that they were used up. */
@@ -413,13 +413,13 @@
   /** The Mac says why when it knows; otherwise the tap never arrived. */
   const failed = (e) => toast(e?.why ? t(e.why) : t('That didn’t reach your Mac. Try again.'));
   async function act(action, change = {}) {
-    const before = state.media;
-    if (!before) return;
-    state.media = { ...before, position: position(), ...change }; arrived = performance.now(); drawMedia();
+    if (!state.media) return;
+    const before = { ...state.media, position: position() }, then = performance.now();
+    state.media = { ...before, ...change }; arrived = performance.now(); drawMedia();
     const mine = state.media;
     window.dispatchEvent(new CustomEvent('lap-action', { detail: action }));
     try { await source.send(action); } catch (e) {
-      if (state.media === mine) { state.media = before; drawMedia(); }
+      if (state.media === mine) { state.media = before; arrived = then; drawMedia(); }
       failed(e);
     }
   }

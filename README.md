@@ -45,10 +45,7 @@ Every file is on the [Releases page](https://github.com/cadityavardhanr2008/LapC
 | Windows, Intel or AMD | [LapControls_0.1.0_x64.zip](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/LapControls_0.1.0_x64.zip) | 21 MB | Runs without installing |
 | Windows on ARM | [LapControls_0.1.0_arm64_setup.exe](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/LapControls_0.1.0_arm64_setup.exe) | 20 MB | Installer |
 | Windows on ARM | [LapControls_0.1.0_arm64.zip](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/LapControls_0.1.0_arm64.zip) | 21 MB | Runs without installing |
-| Debian or Ubuntu, Intel or AMD | [lapcontrols_0.1.0_amd64.deb](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/lapcontrols_0.1.0_amd64.deb) | 20 MB | Package |
-| Debian or Ubuntu, ARM | [lapcontrols_0.1.0_arm64.deb](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/lapcontrols_0.1.0_arm64.deb) | 20 MB | Package |
-| Other Linux, Intel or AMD | [lapcontrols_0.1.0_amd64.tar.gz](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/lapcontrols_0.1.0_amd64.tar.gz) | 21 MB | Folder to unpack |
-| Other Linux, ARM | [lapcontrols_0.1.0_arm64.tar.gz](https://github.com/cadityavardhanr2008/LapControls/releases/latest/download/lapcontrols_0.1.0_arm64.tar.gz) | 21 MB | Folder to unpack |
+| Linux | No download at the moment. You can [build it yourself](docs/building.md). | | |
 
 | Your phone or tablet | What to do | Size |
 | --- | --- | --- |
@@ -66,8 +63,9 @@ This is version 0.1.0, an early one. Your computer will warn you, because the ap
 **Mac**
 
 1. Open the zip and drag **LapControls** into Applications.
-2. Open it. macOS will probably block it the first time. Go to System Settings, then Privacy & Security, scroll down and press **Open Anyway**.
-3. Press **Set everything up** in the window and answer the questions one after the other. You can skip any of them; only the tiles that need it will miss it.
+2. Open it. The first time macOS says that LapControls was not opened, because Apple doesn't know the app yet. Press **Done**, not "Move to Bin".
+3. Open System Settings, then **Privacy & Security**. Scroll down to Security and press **Open Anyway** beside LapControls. Confirm with your password and press Open. macOS asks this only once.
+4. Press **Set everything up** in the window and answer the questions one after the other. You can skip any of them; only the tiles that need it will miss it.
 
 It lives in the menu bar. ⌘Q quits it, ⌘W only closes the window.
 
@@ -78,11 +76,9 @@ It lives in the menu bar. ⌘Q quits it, ⌘W only closes the window.
 
 **Linux**
 
-```bash
-sudo apt install ./lapcontrols_0.1.0_amd64.deb
-```
+There is no download at the moment: the first packages held an older Android app that Google Play Protect blocks. New ones will come. Until then you can [build it yourself](docs/building.md). On Wayland the system asks once whether it may control the computer and show its screen.
 
-Or unpack the `.tar.gz` and start `lapcontrols`. On Wayland the system asks once whether it may control the computer and show its screen.
+On every system LapControls then opens by itself when you log in, without its window. To stop that, switch off **Open when I log in** under Devices. macOS tells you once that it was added to your login items.
 
 ### 2. Connect your phone or tablet
 
@@ -91,8 +87,8 @@ There are two ways. Both take a few minutes and only the first time.
 **With a cable (Android).** Android has to allow it first:
 
 1. On the device open Settings, then About phone or About tablet.
-2. Tap "Build number" seven times. On Xiaomi it's called "OS version", on Samsung it's under "Software information".
-3. Go back, open Developer options and switch on **USB debugging**. On Xiaomi, switch on "Install via USB" there too.
+2. Tap "Build number" seven times. If you can't find it, search the settings for it. Some devices call it "OS version" or keep it under "Software information".
+3. Go back, open Developer options and switch on **USB debugging**. If there is a switch called "Install via USB", switch that on too.
 4. Plug the device in and tap **Allow** on its screen.
 5. In LapControls, open **Devices** and press **Install** beside it.
 
@@ -222,7 +218,7 @@ There are 110 kinds of tiles in 12 groups. Many come in several ready-made forms
 | **Web page** | Any web page that allows it, live in a tile. The device loads it itself | Paste an address, such as a bus timetable. Some sites forbid being shown inside others. |
 | **Controls of this device** | Always-on display, brightness, volume, light and rotation of the phone or tablet | Swipe to the last page. Keep the screen always on, dim it, or use the flashlight. |
 | **This device’s battery** | How full the phone or tablet is, and whether it is charging | So you notice in time that the tablet is running low. |
-| **Apps of this device** | Opens the apps of the phone or tablet, with a mark on those that have something new | Opens the device’s own apps, with a mark on those that have news if you allow it. |
+| **Apps of this device** | Opens the apps of the phone or tablet | Opens the device’s own apps. |
 | **Immich photos** | Photos from your own Immich server, one after the other | Enter your server’s address and key, and pick an album. |
 
 </details>
@@ -552,7 +548,7 @@ I'd rather tell you than let you find out.
 | Mac with Android, by cable and Wi-Fi | Works. Tested on a real tablet and phone. |
 | Mac app on other Macs | Not tried yet. It isn't checked by Apple yet, so macOS warns. |
 | Macs with an Intel processor | No download. You would have to build it yourself, and I haven't tried. |
-| Linux | Tested on Debian 12 in a virtual machine on ARM. The Intel and AMD package is built, but not started yet. |
+| Linux | Tested on Debian 12 in a virtual machine on ARM. The Intel and AMD version has not been started yet. No download at the moment. |
 | Windows | Built and partly tried in Wine. **Nobody has started it on a real Windows computer yet.** |
 | iPhone and iPad | Tried with a browser of the same size, not with a real one yet. |
 | Home Assistant, MQTT, GitHub, mail, Slack, OBS, printers, servers and most other services | Tried with stand-ins, not with real accounts. |

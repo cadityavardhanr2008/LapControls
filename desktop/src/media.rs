@@ -201,6 +201,27 @@ pub fn lyrics_changed(hub: &Arc<Hub>) {
     find_lyrics(hub, song);
 }
 
+/// Where the player last said it was, and when.
+pub fn place(hub: &Hub) -> (f64, f64) {
+    let media = &hub.read().media;
+    (media.position, media.at)
+}
+
+/// Spotify says yes to a new place even when it is only the remote of a phone, and then nothing moves. It tells every real move,
+/// so after silence the devices hear again where the song is. Other players may move without a word, so they are left alone.
+pub fn check_place(hub: &Arc<Hub>, was: (f64, f64), wait: Duration) {
+    if !hub.read().media.app.to_lowercase().contains("spotify") {
+        return;
+    }
+    let hub = hub.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(wait);
+        if place(&hub) == was {
+            hub.change(&["media"], |_| {});
+        }
+    });
+}
+
 /// What a key can do with the music, by its word.
 pub fn does(hub: &Hub, what: &str) -> bool {
     let (now, playing) = {
@@ -280,5 +301,28 @@ mod tests {
         assert!(art("image/svg+xml", "aGk=").is_none());
         assert!(art("image/png", "aGk=\");}").is_none());
         assert!(cover(&Map::new()).is_none());
+    }
+
+    #[test]
+    fn a_song_that_stayed_is_told_again() {
+        use crate::{hub::Device, settings::Settings};
+        // SAFETY: every test sets the same value, before anything here reads it
+        unsafe { std::env::set_var("LAPCONTROLS_HOME", std::env::temp_dir().join(format!("lapcontrols-cargo-test-{}", std::process::id()))) };
+        let hub = Hub::new(Settings::parse(r#"{"pages":[]}"#).unwrap(), || {});
+        hub.change(&[], |s| drop(s.devices.insert("a".into(), Device { name: "Pad".into(), state: "connected", key: "secret".into(), back: None, facts: Value::Null })));
+        let (_id, _send, hears) = hub.join("secret", None, false).unwrap();
+        let told = |app: &str, moves: bool| {
+            hub.change(&[], |s| s.media = Media { title: "A".into(), app: app.into(), position: 5.0, at: 1.0, ..Media::default() });
+            while hears.try_recv().is_ok() {}
+            check_place(&hub, place(&hub), Duration::from_millis(60));
+            if moves {
+                hub.change(&[], |s| s.media.position = 9.0);
+            }
+            std::thread::sleep(Duration::from_millis(250));
+            hears.try_recv().is_ok()
+        };
+        assert!(told("com.spotify.client", false), "it stayed, so the devices hear where it is");
+        assert!(!told("com.spotify.client", true), "it moved and said so itself");
+        assert!(!told("com.google.Chrome", false), "another player may have moved without a word");
     }
 }

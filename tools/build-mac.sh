@@ -67,8 +67,8 @@ if [ -e "$own/ready" ]; then
 fi
 codesign --force --sign "${who[@]}" "$fw"; codesign --force --sign "${who[@]}" "$app"
 codesign --verify --deep --strict "$app"
-# in the project only a packed one, so that the Mac never has two LapControls
-mkdir -p dist; rm -f dist/LapControls_mac.zip; ditto -c -k --keepParent "$app" dist/LapControls_mac.zip
+# in the project only a packed one, so that the Mac never has two LapControls. Without macOS's own side files (._), which break the seal when another program unpacks it
+mkdir -p dist; rm -f dist/LapControls_mac.zip; ditto -c -k --norsrc --noextattr --keepParent "$app" dist/LapControls_mac.zip
 [ "${1:-}" = install ] || { du -sh dist/LapControls_mac.zip; exit 0; }
 to=/Applications/LapControls.app
 if pgrep -x LapControls >/dev/null; then

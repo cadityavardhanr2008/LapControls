@@ -107,6 +107,18 @@ fn set_registry(place: &str, name: &str, kind: REG_VALUE_TYPE, bytes: &[u8]) -> 
     unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, &HSTRING::from(place), &HSTRING::from(name), kind.0, Some(bytes.as_ptr().cast()), bytes.len() as u32).is_ok() }
 }
 
+/// Opens the program at login, without its window, or no longer. Windows shows it in the Task Manager, where the person can switch it off too.
+pub fn at_login(program: Option<&Path>) -> std::io::Result<()> {
+    const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
+    let Some(program) = program else {
+        // SAFETY: the words outlive the call. When there is nothing to take away, that is fine too
+        unsafe { _ = RegDeleteKeyValueW(HKEY_CURRENT_USER, &HSTRING::from(RUN), &HSTRING::from("LapControls")) };
+        return Ok(());
+    };
+    let words: Vec<u8> = format!("\"{}\" --hidden\0", program.display()).encode_utf16().flat_map(u16::to_le_bytes).collect();
+    if set_registry(RUN, "LapControls", REG_SZ, &words) { Ok(()) } else { Err(std::io::Error::last_os_error()) }
+}
+
 /// The names of the folders inside one.
 fn registry_inside(place: &str) -> Vec<String> {
     let (mut key, mut all) = (HKEY::default(), vec![]);

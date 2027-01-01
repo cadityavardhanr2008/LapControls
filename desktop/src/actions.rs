@@ -15,7 +15,7 @@ fn run(hub: &Arc<Hub>, key: &str, action: &Value) -> Result<Value, String> {
     if let Some(id) = action["tile"].as_str() {
         let tile = hub.read().tile(key, id).ok_or("This tile is no longer on your computer’s list")?;
         // a focus timer begins its next part without a finger, and some answers take a call to ask for
-        let looks = kind == "fetch" || kind == "seen" || (kind == "keep" && tile.kind == "focus") || (kind == "call" && tile.net["calls"][action["name"].as_str().unwrap_or_default()]["asks"] == true);
+        let looks = kind == "fetch" || kind == "seen" || kind == "picture" || (kind == "keep" && tile.kind == "focus") || (kind == "call" && tile.net["calls"][action["name"].as_str().unwrap_or_default()]["asks"] == true);
         if barred && !looks {
             return shut();
         }
@@ -151,7 +151,12 @@ fn run(hub: &Arc<Hub>, key: &str, action: &Value) -> Result<Value, String> {
         hub.turn(key, value.as_u64().unwrap_or_default() as usize);
         return done(true);
     }
-    done(media::act(hub, kind, value.as_f64().unwrap_or(0.0)))
+    let was = media::place(hub);
+    let went = media::act(hub, kind, value.as_f64().unwrap_or(0.0));
+    if went && kind == "seek" {
+        media::check_place(hub, was, std::time::Duration::from_millis(1500));
+    }
+    done(went)
 }
 
 /// Does it and hands over the answer. What can take a while does not hold up the next tap.
@@ -198,6 +203,7 @@ mod tests {
         for action in [note.clone(), json!({ "tile": "c", "type": "answer" }), json!({ "tile": "c", "type": "decline" }), json!({ "type": "volume", "value": 1 }), json!({ "type": "seek", "value": 1 }), json!({ "type": "set", "value": "x" })] {
             assert!(shut(action.clone()), "{action}");
         }
+        assert!(!shut(json!({ "tile": "n", "type": "picture", "value": "/Applications/None.app" })));
         assert!(!shut(json!({ "tile": "n", "type": "fetch", "value": "https://example.com" })) && !shut(json!({ "tile": "f", "type": "keep", "value": {} })) && !shut(json!({ "type": "page", "value": 0 })));
         hub.read().settings.look.insert("lock".into(), json!(false));
         assert!(!shut(note));

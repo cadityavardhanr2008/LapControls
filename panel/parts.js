@@ -36,12 +36,17 @@
   const sight = new IntersectionObserver((all) => { for (const { isIntersecting, target } of all) if (isIntersecting) { sight.unobserve(target); waiting.get(target)(); } }, { rootMargin: '120px' });
   const ask = () => { while (asking < 5 && queue.length) { asking++; queue.shift()().finally(() => { asking--; ask(); }); } };
   function picture(tile, id) {
-    const img = h('img', { alt: '', draggable: 'false' }); img.dataset.app = id;
+    const img = h('img', { alt: '', draggable: 'false' }), plain = icon('window'); img.dataset.app = id; let gap = 1000;
     const load = () => {
-      if (!known.has(id)) known.set(id, new Promise((done) => { queue.push(() => tile.send({ type: 'picture', value: id }, true).then(done, () => { done(); setTimeout(() => known.delete(id), 60000); })); ask(); }));
-      known.get(id).then((src) => { if (src) img.src = src; else img.replaceWith(icon('window')); });
+      if (!known.has(id)) known.set(id, new Promise((done) => { queue.push(() => tile.send({ type: 'picture', value: id }, true).then(done, () => { known.delete(id); done(); })); ask(); }));
+      known.get(id).then((src) => {
+        if (src) { img.src = src; plain.replaceWith(img); return; }
+        // the computer was busy, asleep or out of reach: a plain icon stands in, and as long as somebody looks at it, it asks again
+        if (!img.src) img.replaceWith(plain);
+        gap = Math.min(gap * 2, 60000); setTimeout(() => sight.observe(img.src ? img : plain), gap);
+      });
     };
-    waiting.set(img, load); if (known.has(id)) load(); else sight.observe(img);
+    waiting.set(img, load); waiting.set(plain, load); if (known.has(id)) load(); else sight.observe(img);
     return img;
   }
   /** These programs, or all of them, may have another icon now. One that is shown stays until the new one is here. */

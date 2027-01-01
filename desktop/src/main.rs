@@ -100,8 +100,8 @@ enum Wake {
     Unload(u32),
 }
 
-/// A page nobody sees still takes some 200 MB. It is kept this long, so that Undo survives a short look at the tablet.
-const UNLOAD: Duration = Duration::from_secs(300);
+/// A page nobody sees still takes some 300 MB. It is kept this long, so that Undo survives a short look at the tablet.
+const UNLOAD: Duration = Duration::from_secs(60);
 
 /// Three faders: black for macOS to colour, and white on the dark bars of Windows and Linux.
 fn icon() -> Option<Icon> {
@@ -188,6 +188,13 @@ fn asked(hub: &Arc<Hub>, door: &Door, message: &str) {
 
 /// Makes what is outside match the settings. MQTT and Home Assistant look at them by themselves.
 fn connected(hub: &Arc<Hub>) {
+    // a build that is only being tried must not open at login
+    if !cfg!(debug_assertions)
+        && std::env::var_os("LAPCONTROLS_HOME").is_none()
+        && let Err(e) = std::env::current_exe().and_then(|program| os::at_login(hub.read().settings.login.then_some(&*program)))
+    {
+        eprintln!("could not set whether LapControls opens at login: {e}");
+    }
     live::look_through(hub);
     hooks::open(hub);
     hub.hurry();
@@ -341,7 +348,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let page = page.build(&*shell);
         page.inspect_err(|e| eprintln!("the settings window stays empty: {e}")).ok()
     };
-    let mut page = if hidden { None } else { load() };
+    // macOS clears up by itself only once the events run. A page made before that would be held, with all its memory, until LapControls quits
+    let mut page = if hidden { None } else { os::tidy(&load) };
     if !hidden {
         window.set_focus();
     }
@@ -433,6 +441,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Event::UserEvent(Wake::Show) => show(),
             Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => {
                 window.set_visible(false);
+                if let Some(page) = &page {
+                    let _ = page.evaluate_script("document.activeElement?.blur()"); // what is being typed goes into the draft, before the page is given up
+                }
                 if let Some(id) = open.take() {
                     hub.left(id, "");
                 }

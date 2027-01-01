@@ -17,6 +17,29 @@ pub fn files() -> PathBuf {
     home().join("Library/Application Support/LapControls")
 }
 
+/// Opens the program at login, without its window, or no longer. macOS shows it under Login Items, where the person can switch it off too.
+pub fn at_login(program: Option<&Path>) -> std::io::Result<()> {
+    // a download that was never moved runs from a place that is gone at the next login
+    if program.is_some_and(|p| p.components().any(|c| c.as_os_str() == "AppTranslocation")) {
+        return Ok(());
+    }
+    super::keep_file(&home().join("Library/LaunchAgents/app.lapcontrols.plist"), program.map(login_item).as_deref())
+}
+
+fn login_item(program: &Path) -> String {
+    let program = program.to_string_lossy().replace('&', "&amp;").replace('<', "&lt;");
+    format!(r#"<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>app.lapcontrols</string>
+<key>AssociatedBundleIdentifiers</key><string>app.lapcontrols</string>
+<key>ProgramArguments</key><array><string>{program}</string><string>--hidden</string></array>
+<key>RunAtLoad</key><true/>
+<key>ProcessType</key><string>Interactive</string>
+</dict></plist>
+"#)
+}
+
 /// Where the files are that come with the program.
 pub fn inside(folder: &Path) -> PathBuf {
     folder.join("../Resources")
@@ -263,5 +286,14 @@ mod tests {
         run("/usr/bin/ditto", &["-ck", "--keepParent", &here.join("platform-tools").to_string_lossy(), &zip], 20).unwrap();
         assert!(unpack_adb(&zip, &here.join("to")).unwrap_err().contains("isn’t from Google"));
         std::fs::remove_dir_all(here).unwrap();
+    }
+
+    #[test]
+    fn macos_understands_what_opens_it_at_login() {
+        let file = std::env::temp_dir().join(format!("lapcontrols-login-{}.plist", std::process::id()));
+        std::fs::write(&file, login_item(Path::new("/Applications/A & <B>.app/Contents/MacOS/LapControls"))).unwrap();
+        let said = run("/usr/bin/plutil", &["-extract", "ProgramArguments", "json", "-o", "-", &file.to_string_lossy()], 20).unwrap();
+        std::fs::remove_file(file).unwrap();
+        assert_eq!(serde_json::from_str::<Value>(&said).unwrap(), serde_json::json!(["/Applications/A & <B>.app/Contents/MacOS/LapControls", "--hidden"]));
     }
 }

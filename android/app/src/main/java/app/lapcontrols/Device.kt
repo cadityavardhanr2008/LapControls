@@ -77,7 +77,6 @@ class Device(private val activity: Activity, private val tell: (JSONObject) -> U
             addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
             addAction(LOUDER)
         })
-        News.changed = ::news
         lamp = try {
             cameras.cameraIdList.firstOrNull { cameras.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true }
         } catch (_: CameraAccessException) { null }
@@ -89,7 +88,6 @@ class Device(private val activity: Activity, private val tell: (JSONObject) -> U
         said = ""
         facts()
         own()
-        news()
     }
 
     /** What the page with the device's own controls shows. */
@@ -110,8 +108,6 @@ class Device(private val activity: Activity, private val tell: (JSONObject) -> U
         said = now.toString()
         tell(now)
     }
-
-    private fun news() { News.waiting?.let { tell(JSONObject().put("news", JSONObject(it))) } }
 
     /** What the panel asks for by opening "lap:what?json", see app() in panel.js. */
     fun order(what: String, value: Any?) {
@@ -134,7 +130,6 @@ class Device(private val activity: Activity, private val tell: (JSONObject) -> U
             "apps" -> thread { apps() }
             "open" -> packages.getLaunchIntentForPackage("$value")?.let(::go)
             "browse" -> Uri.parse("$value").let { if (it.scheme == "https" || it.scheme == "http") go(Intent(Intent.ACTION_VIEW, it)) }
-            "news" -> go(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
             "vibrate" -> vibrate(value as? JSONArray ?: return)
             "speak" -> speak(value as? JSONObject ?: return)
             "hush" -> voice?.stop()
@@ -180,7 +175,6 @@ class Device(private val activity: Activity, private val tell: (JSONObject) -> U
     }
 
     override fun close() {
-        News.changed = null
         voice?.shutdown()
         cameras.unregisterTorchCallback(shining)
         activity.contentResolver.unregisterContentObserver(dimming)

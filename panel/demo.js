@@ -28,7 +28,7 @@ window.demoSource = (() => {
   return {
     start(onState) {
       emit = onState;
-      emit({ status: 'Demo data, no Mac connected', config: { pages, ...(location.protocol === 'file:' ? {} : { look: { lang: 'en' } }) }, kept: kept(), ...media() });
+      emit({ status: 'Demo data, no laptop connected', config: { pages, ...(location.protocol === 'file:' ? {} : { look: { lang: 'en' } }) }, kept: kept(), ...media() });
       emit(data());
       clearInterval(beat); beat = setInterval(() => { if (playing && where() >= songs[i].length) { go(1); emit(media()); } emit(data()); }, 1000);
     },

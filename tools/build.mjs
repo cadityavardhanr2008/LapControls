@@ -37,7 +37,7 @@ ${address && page !== '404.html' ? `<link rel="canonical" href="${at(page)}"><me
 const foot = `<footer><div class="in"><span>© ${new Date().getFullYear()} C Aditya Vardhan Reddy</span><nav aria-label="Footer"><a href="./#download">Download</a><a href="connect.html">Guides</a><a href="privacy.html">Privacy</a><a href="licences.html">Licences</a></nav></div></footer><script src="menu.js"></script>`;
 const app = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'LapControls', softwareVersion: version, applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS 12 or newer, Android 10 or newer',
-  description: 'A touch dashboard for your Mac on a phone or tablet: music, lyrics, keys, trackpad and readings.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: 'C Aditya Vardhan Reddy' },
+  description: 'A touch dashboard for your laptop on a phone or tablet: music, lyrics, keys, trackpad and readings.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: 'C Aditya Vardhan Reddy' },
   ...(address && { url: at('index.html'), image: `${address}/share.png` }),
 })}</script>`;
 const values = {

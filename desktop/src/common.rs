@@ -353,6 +353,19 @@ pub fn about(data: &[u8]) -> (bool, String) {
     (whole, codec)
 }
 
+/// Makes a file say just this, or takes it away. One that is right already stays untouched: macOS tells the person about every new one.
+#[cfg(any(test, not(windows)))] // Windows has its registry for this
+pub fn keep_file(file: &std::path::Path, words: Option<&str>) -> std::io::Result<()> {
+    match words {
+        Some(words) if std::fs::read_to_string(file).is_ok_and(|now| now == words) => Ok(()),
+        Some(words) => {
+            file.parent().map_or(Ok(()), std::fs::create_dir_all)?;
+            std::fs::write(file, words)
+        }
+        None => std::fs::remove_file(file).or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(()) } else { Err(e) }),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -419,5 +432,22 @@ mod tests {
         let firefox = App { id: "firefox.desktop".into(), name: "Firefox".into(), pid: 0 };
         assert!(means("firefox.desktop", &firefox) && means("/Applications/Firefox.app", &firefox) && !means("", &firefox) && !means("Fire", &firefox));
         assert_eq!([bare_name("/Applications/Firefox.app"), bare_name("/usr/share/applications/gimp.desktop"), bare_name("Zoom")], ["Firefox", "gimp", "Zoom"]);
+    }
+
+    #[test]
+    fn a_file_is_written_once_and_taken_away_again() {
+        let file = std::env::temp_dir().join(format!("lapcontrols-login-{}/deep/it", std::process::id()));
+        let when = || std::fs::metadata(&file).unwrap().modified().unwrap();
+        keep_file(&file, Some("one")).unwrap();
+        let first = when();
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        keep_file(&file, Some("one")).unwrap();
+        assert_eq!(when(), first, "the same words are not written again");
+        keep_file(&file, Some("two")).unwrap();
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), "two");
+        keep_file(&file, None).unwrap();
+        keep_file(&file, None).unwrap();
+        assert!(!file.exists());
+        std::fs::remove_dir_all(file.parent().unwrap().parent().unwrap()).unwrap();
     }
 }

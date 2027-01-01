@@ -77,6 +77,8 @@ pub struct Settings {
     pub lyrics_server: String,
     /// Let paired devices connect over Wi-Fi.
     pub wifi: bool,
+    /// Open by itself, without the window, when the person logs in.
+    pub login: bool,
     /// Sign-ins that several tiles share. Never leaves this computer.
     pub accounts: BTreeMap<String, Map<String, Value>>,
     /// What happens by itself, and when (rules.rs). They hold steps like keys do, so they never leave this computer either.
@@ -92,7 +94,7 @@ fn page(kinds: &[impl AsRef<str>]) -> Page {
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { pages: vec![page(&FIRST)], own: BTreeMap::new(), names: BTreeMap::new(), on: BTreeMap::new(), looks: BTreeMap::new(), glass: 0.6, look: Map::new(), lyrics: false, lyrics_folder: String::new(), lyrics_server: String::new(), wifi: false, accounts: BTreeMap::new(), rules: vec![] }
+        Self { pages: vec![page(&FIRST)], own: BTreeMap::new(), names: BTreeMap::new(), on: BTreeMap::new(), looks: BTreeMap::new(), glass: 0.6, look: Map::new(), lyrics: false, lyrics_folder: String::new(), lyrics_server: String::new(), wifi: false, login: true, accounts: BTreeMap::new(), rules: vec![] }
     }
 }
 
@@ -261,7 +263,8 @@ mod tests {
     fn the_first_versions_settings_become_a_page() {
         let s = Settings::parse(r#"{"tiles":["clock","nonsense","music","clock"],"glass":9}"#).unwrap();
         assert_eq!(s.tiles().map(|t| t.kind.as_str()).collect::<Vec<_>>(), ["music", "clock"]);
-        assert_eq!((s.glass, s.lyrics, s.wifi), (1.0, false, false));
+        assert_eq!((s.glass, s.lyrics, s.wifi, s.login), (1.0, false, false, true));
+        assert!(!Settings::parse(r#"{"pages":[],"login":false}"#).unwrap().login, "switched off stays off");
         assert_eq!(Settings::parse(&serde_json::to_string(&s).unwrap()).unwrap(), s, "nothing is lost when saved again");
         assert!(Settings::parse("{broken").is_none());
     }

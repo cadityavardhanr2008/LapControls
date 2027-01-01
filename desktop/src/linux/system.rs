@@ -26,6 +26,20 @@ pub fn files() -> PathBuf {
     std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).filter(|p| p.is_absolute()).unwrap_or_else(|| home().join(".config")).join("lapcontrols")
 }
 
+/// Opens the program at login, without its window, or no longer.
+pub fn at_login(program: Option<&Path>) -> std::io::Result<()> {
+    let item = |program: &Path| {
+        let mut path = program.to_string_lossy().replace('%', "%%");
+        for sign in ["\\", "\"", "`", "$"] { // the backslash first: what comes after it adds more
+            path = path.replace(sign, &format!("\\{sign}"));
+        }
+        path = path.replace('\\', "\\\\"); // the file itself wants every backslash twice
+        format!("[Desktop Entry]\nType=Application\nName=LapControls\nIcon=app.lapcontrols\nExec=\"{path}\" --hidden\n")
+    };
+    let folder = files().parent().map(|p| p.join("autostart")).unwrap_or_default();
+    super::keep_file(&folder.join("app.lapcontrols.desktop"), program.map(item).as_deref())
+}
+
 /// Where the files are that come with the program: next to it, or where a package puts them.
 pub fn inside(folder: &Path) -> PathBuf {
     let shared = folder.join("../share/lapcontrols");

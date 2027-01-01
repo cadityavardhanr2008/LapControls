@@ -43,6 +43,14 @@ Run `tools/android-key.sh` once, in a terminal. It asks you to choose a password
 
 From then on `tools/build-apk.sh` asks for the password. To only try something, `tools/build-apk.sh test` makes `dist/LapControls_test.apk` with this computer's test key.
 
+Three things at Google decide whether a phone warns about the app:
+
+- **Fraud protection** blocks an app from a browser, a chat or a file manager if it declares a notification listener, an accessibility service, `READ_SMS` or `RECEIVE_SMS` (“App blocked to protect your device”). Never add one of these four to `AndroidManifest.xml`. [Google's list](https://developers.google.com/android/play-protect/warning-dev-guidance)
+- **Play Protect** asks to scan every file it has never seen. After each new build, install `dist/LapControls.apk` once from the Files app of a phone or the emulator and tap “Scan app”. In our test the question no longer came after that for the same file.
+- **Developer verification** checks who made an app that doesn't come through `adb`. Google brings it to all countries during 2027. Register at android.google.com/developerconsole: a full account costs $25 once and needs an ID and proof of address, a limited one is free but only for 50 devices that you approve one by one. Then register this package with this key:
+  - Package name: `app.lapcontrols`
+  - SHA-256 fingerprint: `A2:39:73:A3:1E:42:BB:61:4D:82:3D:50:D7:1B:DB:26:64:B9:5D:4A:DB:FB:4D:6C:E5:66:A4:61:8A:6C:04:C2`
+
 
 ## Permissions while you build
 
